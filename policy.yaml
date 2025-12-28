@@ -15,7 +15,7 @@
 users:
   # Ánh xạ OS usernames sang roles
   # Thêm các system users tại đây
-  hVie: admin
+  alice: admin
   bob: operator
   eve: auditor
   # Ví dụ Windows:
