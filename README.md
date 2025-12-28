@@ -256,7 +256,6 @@ python -m backup_cli audit-verify --store ./store
 - `admin`: Toàn quyền (init, backup, verify, restore, audit-verify)
 - `operator`: Có thể backup, restore, verify nhưng không init
 - `auditor`: Chỉ đọc (list-snapshots, verify, audit-verify)
-```
 
 ## Lệnh CLI
 
