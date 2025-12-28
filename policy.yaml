@@ -1,0 +1,47 @@
+# Cấu Hình Policy Backup CLI
+# ================================
+# File này định nghĩa role-based access control cho backup CLI.
+#
+# Users được ánh xạ sang roles, và roles định nghĩa các lệnh được phép thực thi.
+#
+# Định dạng username:
+#   - Linux/macOS: username thuần (ví dụ: alice)
+#   - Windows: DOMAIN\Username nếu trong domain, nếu không thì chỉ Username
+#
+# Hệ thống xác định user từ:
+#   1. Biến môi trường SUDO_USER (nếu chạy qua sudo)
+#   2. Username hiện tại của OS (qua getpass/whoami)
+
+users:
+  # Ánh xạ OS usernames sang roles
+  # Thêm các system users tại đây
+  hVie: admin
+  bob: operator
+  eve: auditor
+  # Ví dụ Windows:
+  # CORP\john.doe: admin
+  # LocalUser: operator
+
+roles:
+  # admin: Truy cập đầy đủ tất cả lệnh
+  admin:
+    - init
+    - backup
+    - list-snapshots
+    - verify
+    - restore
+    - audit-verify
+
+  # operator: Có thể backup, restore và verify, nhưng không init
+  operator:
+    - backup
+    - list-snapshots
+    - verify
+    - restore
+    - audit-verify
+
+  # auditor: Chỉ đọc để xác minh
+  auditor:
+    - list-snapshots
+    - verify
+    - audit-verify
